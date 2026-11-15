@@ -28,9 +28,9 @@ class RodauthOauthcimdAuthorizeTest < JWTIntegration
 
   def test_cimd_authorize_post_authorize
     setup_application
-    stub_request(:get, "https://cimd-host/cimd-client")
+    stub_request(:get, "https://example.com/cimd-client")
       .to_return_json(status: 200, body: {
-                        "client_id" => "https://cimd-host/cimd-client",
+                        "client_id" => "https://example.com/cimd-client",
                         "redirect_uris" => %w[
                           https://example.com/callback
                         ],
@@ -47,7 +47,7 @@ class RodauthOauthcimdAuthorizeTest < JWTIntegration
     login
 
     # show the authorization form
-    visit "/authorize?client_id=https://cimd-host/cimd-client&response_type=code&scope=user.read+user.write&response_type=code"
+    visit "/authorize?client_id=https://example.com/cimd-client&response_type=code&scope=user.read+user.write&response_type=code"
     assert page.current_path == "/authorize",
            "was redirected instead to #{page.current_path}"
 
@@ -74,11 +74,11 @@ class RodauthOauthcimdAuthorizeTest < JWTIntegration
     jws_key = OpenSSL::PKey::RSA.generate(2048)
     jws_public_key = jws_key.public_key
 
-    stub_request(:get, "https://cimd-host/jwks.json")
+    stub_request(:get, "https://example.com/jwks.json")
       .to_return_json(status: 200, body: [JWT::JWK.new(jws_public_key).export.merge(use: "sig", alg: "RS256")])
-    stub_request(:get, "https://cimd-host/cimd-client")
+    stub_request(:get, "https://example.com/cimd-client")
       .to_return_json(status: 200, body: {
-                        "client_id" => "https://cimd-host/cimd-client",
+                        "client_id" => "https://example.com/cimd-client",
                         "redirect_uris" => %w[
                           https://example.com/callback
                         ],
@@ -90,12 +90,12 @@ class RodauthOauthcimdAuthorizeTest < JWTIntegration
                         "contacts" => %w[emp@mail.com],
                         "tos_uri" => "https://foobar.com/tos",
                         "policy_uri" => "https://foobar.com/policy",
-                        "jwks_uri" => "https://cimd-host/jwks.json"
+                        "jwks_uri" => "https://example.com/jwks.json"
                       })
     login
 
     # show the authorization form
-    visit "/authorize?client_id=https://cimd-host/cimd-client&response_type=code&scope=user.read+user.write&response_type=code"
+    visit "/authorize?client_id=https://example.com/cimd-client&response_type=code&scope=user.read+user.write&response_type=code"
     assert page.current_path == "/authorize",
            "was redirected instead to #{page.current_path}"
 
