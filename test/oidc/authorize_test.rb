@@ -230,6 +230,18 @@ class RodauthOauthOIDCAuthorizeTest < OIDCIntegration
            "was redirected instead to #{page.current_url}"
   end
 
+  def test_oidc_authorize_post_authorize_prompt_none_redirect_uri_login_required
+    setup_application
+
+    redirect_uri = "https://attacker.example/cb"
+
+    visit "/authorize?client_id=#{oauth_application[:client_id]}&scope=openid&" \
+          "prompt=none&redirect_uri=#{CGI.escape(redirect_uri)}"
+    assert !page.current_url.start_with?(redirect_uri)
+    assert page.current_url.include?("?error=login_required"),
+           "was redirected instead to #{page.current_url}"
+  end
+
   def test_oidc_authorize_post_authorize_prompt_none_interaction_required
     setup_application
     login
