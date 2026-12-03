@@ -419,6 +419,9 @@ module Rodauth
     def try_prompt
       return unless (prompt = param_or_nil("prompt"))
 
+      validate_client_id_param
+      validate_redirect_uri_param
+
       case prompt
       when "none"
         return unless request.get?
