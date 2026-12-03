@@ -102,18 +102,8 @@ module Rodauth
     private
 
     def validate_authorize_params
-      redirect_authorize_error("client_id") unless oauth_application
-
-      redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split(" ")
-
-      if (redirect_uri = param_or_nil("redirect_uri"))
-        normalized_redirect_uri = normalize_redirect_uri_for_comparison(redirect_uri)
-        unless redirect_uris.include?(normalized_redirect_uri) || redirect_uris.include?(redirect_uri)
-          redirect_authorize_error("redirect_uri")
-        end
-      elsif redirect_uris.size > 1
-        redirect_authorize_error("redirect_uri")
-      end
+      validate_client_id_param
+      validate_redirect_uri_param
 
       redirect_response_error("unsupported_response_type") unless check_valid_response_type?
 
@@ -126,6 +116,23 @@ module Rodauth
       response_mode = param_or_nil("response_mode")
 
       redirect_response_error("invalid_request") unless response_mode.nil? || oauth_response_modes_supported.include?(response_mode)
+    end
+
+    def validate_client_id_param
+      redirect_authorize_error("client_id") unless oauth_application
+    end
+
+    def validate_redirect_uri_param
+      redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split(" ")
+
+      if (redirect_uri = param_or_nil("redirect_uri"))
+        normalized_redirect_uri = normalize_redirect_uri_for_comparison(redirect_uri)
+        unless redirect_uris.include?(normalized_redirect_uri) || redirect_uris.include?(redirect_uri)
+          redirect_authorize_error("redirect_uri")
+        end
+      elsif redirect_uris.size > 1
+        redirect_authorize_error("redirect_uri")
+      end
     end
 
     def check_valid_scopes?(scp = scopes)

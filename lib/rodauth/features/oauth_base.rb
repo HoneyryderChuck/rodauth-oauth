@@ -817,7 +817,7 @@ module Rodauth
 
         throw_json_response_error(status_code, error_code, message)
       else
-        redirect_url = (logged_in? && redirect_uri) || request.referer || default_redirect
+        redirect_url = redirect_uri || request.referer || default_redirect
         redirect_url = URI.parse(redirect_url)
         params = response_error_params(error_code, message)
         state = param_or_nil("state")
