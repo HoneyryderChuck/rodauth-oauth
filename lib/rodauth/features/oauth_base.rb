@@ -469,7 +469,7 @@ module Rodauth
 
     def secret_matches?(oauth_application, secret)
       if oauth_applications_client_secret_hash_column
-        BCrypt::Password.new(oauth_application[oauth_applications_client_secret_hash_column]) == secret
+        password_hash_match?(oauth_application[oauth_applications_client_secret_hash_column], secret)
       else
         stored_secret = oauth_application[oauth_applications_client_secret_column]
         # A missing submitted or stored secret must never match. Without these guards, .to_s would

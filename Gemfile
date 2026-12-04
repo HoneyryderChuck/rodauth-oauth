@@ -7,6 +7,7 @@ gemspec
 
 gem "rake"
 
+gem "argon2"
 gem "bcrypt"
 gem "rack_csrf"
 
