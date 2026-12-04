@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    rodauth-oauth (1.7.2)
+    rodauth-oauth (1.7.3)
       base64
       rodauth (~> 2.28)
 
@@ -547,7 +547,7 @@ CHECKSUMS
   roda (3.110.0) sha256=474afda2668759c668b87de5bd6ddb996669a6fe75cca5c90c999c6abd8e7b30
   rodauth (2.50.0) sha256=45551a1877792edfc865f3c671e1989a7ab4031fb588043d4eb44980fd870b51
   rodauth-i18n (0.11.1) sha256=6a2888a1fa2912d79bcd2da3eee959a01fe89006b13c762c6ce37801bec3194b
-  rodauth-oauth (1.7.2)
+  rodauth-oauth (1.7.3)
   rodauth-select-account (0.1.4) sha256=0fc4e5898daf3d97a112d6e08ef5eb7f34976d7659ffe8792d494da93de45f25
   rotp (6.4.0) sha256=e2de8e0dfda5729b430f384e6233432bf0402c4f57ca270fa0cc1b5a42ed49f2
   rqrcode (3.2.0) sha256=64c1494ca6bb67d731330f38b50e3fd09eeab4f5dcd04b608e21218d1d0b9542
