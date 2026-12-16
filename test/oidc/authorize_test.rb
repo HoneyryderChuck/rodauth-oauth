@@ -720,6 +720,22 @@ class RodauthOauthOIDCAuthorizeTest < OIDCIntegration
       assert page.current_path == "/login",
              "was redirected instead to #{page.current_path}"
     end
+
+    def test_oidc_authorize_post_authorize_invalid_max_age_invalid_redirect_uri_login_required
+      Capybara.current_driver = :rack_test_no_redirects
+      setup_application
+      login
+
+      redirect_uri = "https://attacker.example/cb"
+
+      visit "/authorize?client_id=#{oauth_application[:client_id]}&scope=openid&response_type=code&" \
+            "max_age=0&redirect_uri=#{CGI.escape(redirect_uri)}"
+
+      location = page.response_headers["Location"]
+      refute_match redirect_uri, location, "should not redirect to attacker site"
+    ensure
+      Capybara.use_default_driver
+    end
   end
 
   def test_oidc_authorize_post_authorize_acr_value_phr_no_2factor

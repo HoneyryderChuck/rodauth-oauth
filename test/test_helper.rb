@@ -27,6 +27,11 @@ require "rodauth/oauth"
 require "rodauth/version"
 require "bcrypt"
 
+Capybara.register_driver :rack_test_no_redirects do |app|
+  Capybara::RackTest::Driver.new(app, follow_redirects: false)
+end
+Capybara.threadsafe = true
+
 module OAuthHelpers
   attr_reader :app
 

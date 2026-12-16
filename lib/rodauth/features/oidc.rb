@@ -417,10 +417,13 @@ module Rodauth
 
     # this executes before checking for a logged in account
     def try_prompt
-      return unless (prompt = param_or_nil("prompt"))
+      if request.path == authorize_path
+        # validate client id and redirect uri in authorize as early as possible to avoid open redirects.
+        validate_client_id_param
+        validate_redirect_uri_param
+      end
 
-      validate_client_id_param
-      validate_redirect_uri_param
+      return unless (prompt = param_or_nil("prompt"))
 
       case prompt
       when "none"
