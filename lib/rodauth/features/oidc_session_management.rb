@@ -43,6 +43,17 @@ module Rodauth
       ::Rack::Utils.set_cookie_header!(response.headers, oauth_oidc_user_agent_state_cookie_key, user_agent_state_cookie_opts)
     end
 
+    def post_configure
+      begin
+        self.class.roda_class.plugin :content_security_policy_nonce
+      rescue LoadError
+        warn "this feature requires the `:content_security_policy_nonce` roda plugin, available since roda 3.111.0."
+        raise
+      end
+
+      super
+    end
+
     private
 
     def do_authorize(*)
