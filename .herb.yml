@@ -11,9 +11,6 @@ linter:
     actionview-no-implicit-polymorphic-url:
       exclude:
         - lib/generators/rodauth/oauth/templates/app/views/rodauth/frontchannel_logout.html.erb
-    html-head-only-elements:
-      # TODO: remove this once we're able to render views with no layout.
-      enabled: false
     erb-no-unsafe-script-interpolation:
       exclude:
         - templates/check_session.html.erb
