@@ -7,7 +7,6 @@ gemspec
 
 gem "rake"
 
-gem "argon2"
 gem "bcrypt"
 gem "rack_csrf"
 
@@ -53,6 +52,7 @@ gem "simplecov"
 gem "json", "< 3.0.0"
 
 platform :mri, :truffleruby do
+  gem "argon2"
   gem "debug"
   if ENV.fetch("BUNDLE_GEMFILE", "").match(/-rails(\d+)/) &&
      Regexp.last_match(1).to_i < 72
