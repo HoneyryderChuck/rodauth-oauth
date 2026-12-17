@@ -34,7 +34,7 @@ module Rodauth
       # update user agent state in the process
       # TODO: dangerous if this gets overidden by the user
 
-      user_agent_state_cookie_opts = Hash[oauth_oidc_user_agent_state_cookie_options]
+      user_agent_state_cookie_opts = oauth_oidc_user_agent_state_cookie_options.dup.to_h
       user_agent_state_cookie_opts[:value] = oauth_unique_id_generator
       user_agent_state_cookie_opts[:secure] = true
       if oauth_oidc_user_agent_state_cookie_expires_in

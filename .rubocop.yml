@@ -234,10 +234,6 @@ Style/RedundantSelfAssignment:
 Style/SoleNestedConditional:
   Enabled: true
 
-# this breaks some tests, to_h returns a frozen hash apparently?
-Style/HashConversion:
-  Enabled: false
-
 Style/SuperArguments:
   Enabled: false
 

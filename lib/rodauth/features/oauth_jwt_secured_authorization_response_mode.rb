@@ -93,7 +93,7 @@ module Rodauth
       response_mode = param_or_nil("response_mode")
       return super unless response_mode.end_with?("jwt")
 
-      authorize_response(Hash[params], response_mode)
+      authorize_response(params.to_h, response_mode)
     end
 
     def jwt_encode_authorization_response_mode(params)
