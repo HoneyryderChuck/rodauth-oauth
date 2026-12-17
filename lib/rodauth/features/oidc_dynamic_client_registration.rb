@@ -100,7 +100,7 @@ module Rodauth
           # The value none MUST NOT be used as the ID Token alg value unless the Client uses only Response Types
           # that return no ID Token from the Authorization Endpoint
           response_types = @oauth_application_params[oauth_applications_response_types_column]
-          if response_types && response_types.include?("id_token")
+          if response_types&.include?("id_token")
             register_throw_json_response_error("invalid_client_metadata", register_invalid_param_message("id_token_signed_response_alg"))
           end
         elsif !oauth_jwt_jws_algorithms_supported.include?(value)

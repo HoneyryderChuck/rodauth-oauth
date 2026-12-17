@@ -75,9 +75,6 @@ Style/RedundantArgument:
 Style/StringLiterals:
   EnforcedStyle: double_quotes
 
-Style/SafeNavigation:
-  Enabled: false
-
 Style/FetchEnvVar:
   Enabled: false
 

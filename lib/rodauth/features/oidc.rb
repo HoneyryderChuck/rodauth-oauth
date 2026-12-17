@@ -343,7 +343,7 @@ module Rodauth
       # MUST ignore the offline_access request unless the Client
       # is using a response_type value that would result in an
       # Authorization Code
-      if sc && sc.include?("offline_access") && !(param_or_nil("prompt") == "consent" &&
+      if sc&.include?("offline_access") && !(param_or_nil("prompt") == "consent" &&
                 (response_type = param_or_nil("response_type")) && response_type.split(" ").include?("code"))
         sc.delete("offline_access")
 
@@ -676,14 +676,14 @@ module Rodauth
         lambda do |account, param, cl = claims|
           additional_info = additional_claims_info[param] || EMPTY_HASH
           value = additional_info["value"] || meth[account, param]
-          value = nil if additional_info["values"] && additional_info["values"].include?(value)
+          value = nil if additional_info["values"]&.include?(value)
           cl[param] = value unless value.nil?
         end
       elsif claims_locales.nil?
         lambda do |account, param, cl = claims|
           additional_info = additional_claims_info[param] || EMPTY_HASH
           value = additional_info["value"] || meth[account, param, nil]
-          value = nil if additional_info["values"] && additional_info["values"].include?(value)
+          value = nil if additional_info["values"]&.include?(value)
           cl[param] = value unless value.nil?
         end
       else
@@ -691,7 +691,7 @@ module Rodauth
           claims_values = claims_locales.map do |locale|
             additional_info = additional_claims_info[param] || EMPTY_HASH
             value = additional_info["value"] || meth[account, param, locale]
-            value = nil if additional_info["values"] && additional_info["values"].include?(value)
+            value = nil if additional_info["values"]&.include?(value)
             value
           end.compact
 
