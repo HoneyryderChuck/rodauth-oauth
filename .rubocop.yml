@@ -63,9 +63,6 @@ Style/RedundantRegexpCharacterClass:
 Style/RedundantRegexpEscape:
   Enabled: false
 
-Style/ClassAndModuleChildren:
-  Enabled: false
-
 Style/OptionalBooleanParameter:
   Enabled: false
 
