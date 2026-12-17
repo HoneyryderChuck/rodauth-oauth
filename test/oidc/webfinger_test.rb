@@ -38,7 +38,7 @@ class RodauthOauthOidcWebfingerTest < OIDCIntegration
 
   private
 
-  def setup_application(*args, **kwargs)
-    super(*args, **kwargs, &:load_webfinger_route)
+  def setup_application(*, **)
+    super(*, **, &:load_webfinger_route)
   end
 end

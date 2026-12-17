@@ -23,7 +23,7 @@ class RodauthSamlerverMetadataTest < RodaIntegration
 
   private
 
-  def setup_application(*args, **kwargs)
-    super(*args, **kwargs, &:load_oauth_server_metadata_route)
+  def setup_application(*, **)
+    super(*, **, &:load_oauth_server_metadata_route)
   end
 end

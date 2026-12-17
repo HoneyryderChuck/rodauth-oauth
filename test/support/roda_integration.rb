@@ -90,7 +90,7 @@ class RodaIntegration < Minitest::Test
     opts
   end
 
-  def roda(type = nil, &block)
+  def roda(type = nil, &)
     jwt_only = type == :jwt
 
     app = Class.new(Base)
@@ -111,7 +111,7 @@ class RodaIntegration < Minitest::Test
         instance_exec(&rodauth_block)
       end
     end
-    app.route(&block)
+    app.route(&)
     app.precompile_rodauth_templates unless @no_precompile
     self.app = app
   end
