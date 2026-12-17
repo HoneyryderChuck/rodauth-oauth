@@ -1,6 +1,6 @@
 <%= form_tag rodauth.authorize_path, method: :post do %>
   <% if rodauth.oauth_application[rodauth.oauth_applications_logo_uri_column] %>
-    <%= image_tag rodauth.oauth_application[rodauth.oauth_applications_logo_uri_column] %>
+    <%= image_tag rodauth.oauth_application[rodauth.oauth_applications_logo_uri_column], alt: "oauth application logo" %>
   <% end %>
 
   <% application_uri = rodauth.oauth_application[rodauth.oauth_applications_homepage_url_column] %>
