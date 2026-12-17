@@ -111,11 +111,11 @@ class RodauthOAuthOIDCRpInitiatedLogoutTest < OIDCIntegration
 
   private
 
-  def setup_application(*args, **kwargs)
+  def setup_application(*, **)
     rodauth do
       oauth_jwt_keys("RS256" => OpenSSL::PKey::RSA.generate(2048))
     end
-    super(:oidc_rp_initiated_logout, *args, **kwargs)
+    super(:oidc_rp_initiated_logout, *, **)
   end
 
   def generate_id_token(application = oauth_application, response_type = "code+id_token")

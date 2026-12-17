@@ -133,13 +133,13 @@ class RodauthOauthOidcServerMetadataTest < OIDCIntegration
 
   private
 
-  def setup_application(*args, **kwargs)
+  def setup_application(*, **)
     rodauth do
       get_oidc_account_last_login_at do
         Time.now - 60
       end
     end
-    super(*args, **kwargs, &:load_openid_configuration_route)
+    super(*, **, &:load_openid_configuration_route)
   end
 
   def validate_metadata(json_body)

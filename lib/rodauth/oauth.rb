@@ -6,8 +6,8 @@ require "rodauth/oauth/version"
 module Rodauth
   module OAuth
     module FeatureExtensions
-      def auth_server_route(name, *args, &)
-        routes = route(name, *args, &)
+      def auth_server_route(name, *, &)
+        routes = route(name, *, &)
 
         handle_meth = routes.last
 

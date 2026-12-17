@@ -15,7 +15,7 @@ else
   Sequel::Migrator.run(RAILSDB, "test/migrate")
 
   class RodaIntegration
-    def roda(type = nil, &block)
+    def roda(type = nil, &)
       jwt_only = type == :jwt
 
       app = Class.new(Rodauth::Rails::App) do
@@ -49,7 +49,7 @@ else
         rails_controller { RodauthController }
         skip_status_checks? true
       end
-      app.route(&block)
+      app.route(&)
 
       Rodauth::Rails.app = app
 
