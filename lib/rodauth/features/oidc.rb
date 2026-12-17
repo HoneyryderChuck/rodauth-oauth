@@ -448,7 +448,7 @@ module Rodauth
         clear_session
         set_session_value(login_redirect_session_key, request.fullpath)
 
-        login_cookie_opts = Hash[oauth_prompt_login_cookie_options]
+        login_cookie_opts = oauth_prompt_login_cookie_options.to_h.dup
         login_cookie_opts[:value] = "login"
         if oauth_prompt_login_interval
           login_cookie_opts[:expires] = convert_timestamp(Time.now + oauth_prompt_login_interval) # 15 minutes

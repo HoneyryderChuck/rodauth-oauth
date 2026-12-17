@@ -125,7 +125,7 @@ class RodauthOAuthOIDCRpInitiatedLogoutTest < OIDCIntegration
     assert page.current_url.start_with?("https://example.com/callback"),
            "was redirected instead to #{page.current_url}"
     token_url = URI(page.current_url)
-    params = Hash[token_url.fragment.split("&").map { |p| p.split("=") }]
+    params = token_url.fragment.split("&").to_h { |p| p.split("=") }
     params["id_token"]
   end
 end
