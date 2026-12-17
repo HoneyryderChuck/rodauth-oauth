@@ -57,12 +57,6 @@ Metrics/MethodLength:
 Style/CommentedKeyword:
   Enabled: false
 
-Style/RedundantRegexpCharacterClass:
-  Enabled: false
-
-Style/RedundantRegexpEscape:
-  Enabled: false
-
 Style/OptionalBooleanParameter:
   Enabled: false
 

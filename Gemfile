@@ -59,7 +59,7 @@ gem "json", "< 3.0.0"
 platform :mri, :truffleruby do
   if RUBY_VERSION >= "3.0.0"
     gem "debug"
-    if ENV.fetch("BUNDLE_GEMFILE", "").match(/\-rails(\d+)/) &&
+    if ENV.fetch("BUNDLE_GEMFILE", "").match(/-rails(\d+)/) &&
        Regexp.last_match(1).to_i < 72
       # rails 7.2 or higher supports sqlite3 v2.
       gem "sqlite3", "~> 1.4"
