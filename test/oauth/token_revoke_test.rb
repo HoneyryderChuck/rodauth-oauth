@@ -78,8 +78,8 @@ class RodauthOAuthTokenRevokeTest < RodaIntegration
     header "Accept", "application/json"
   end
 
-  def post(uri, params = {}, _env = {}, &block)
+  def post(uri, params = {}, _env = {}, &)
     header "Content-Type", "application/json"
-    super(uri, {}, { input: params.to_json }, &block)
+    super(uri, {}, { input: params.to_json }, &)
   end
 end
