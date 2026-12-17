@@ -151,7 +151,7 @@ class RodauthOauthJWTTokenAuthorizationCodeTest < JWTIntegration
       get("/private")
       assert last_response.status == 200
     end
-  end # jruby doesn't do ecdsa well
+  end
 
   def test_oauth_jwt_authorization_code_jwe
     jwe_key = OpenSSL::PKey::RSA.new(2048)
