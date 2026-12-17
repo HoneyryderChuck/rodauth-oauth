@@ -8,60 +8,64 @@
 # Because of that, synchronizations around reads do not exist, while write synchronizations
 # will be short-circuited by a read.
 #
-class Rodauth::OAuth::TtlStore
-  DEFAULT_TTL = 60 * 60 * 24 # default TTL is one day
+module Rodauth
+  module OAuth
+    class TtlStore
+      DEFAULT_TTL = 60 * 60 * 24 # default TTL is one day
 
-  def initialize
-    @store_mutex = Mutex.new
-    @store = {}
-  end
+      def initialize
+        @store_mutex = Mutex.new
+        @store = {}
+      end
 
-  def [](key)
-    lookup(key, now)
-  end
+      def [](key)
+        lookup(key, now)
+      end
 
-  def set(key, &block)
-    @store_mutex.synchronize do
-      # short circuit
-      return @store[key][:payload] if @store[key] && @store[key][:ttl] > now
+      def set(key, &block)
+        @store_mutex.synchronize do
+          # short circuit
+          return @store[key][:payload] if @store[key] && @store[key][:ttl] > now
+        end
+
+        payload, ttl = block.call
+
+        return payload unless ttl
+
+        @store_mutex.synchronize do
+          # given that the block call triggers network, and two requests for the same key be processed
+          # at the same time, this ensures the first one wins.
+          return @store[key][:payload] if @store[key] && @store[key][:ttl] > now
+
+          @store[key] = { payload: payload, ttl: now + (ttl || DEFAULT_TTL) }
+        end
+        @store[key][:payload]
+      end
+
+      def uncache(key)
+        @store_mutex.synchronize do
+          @store.delete(key)
+        end
+      end
+
+      private
+
+      def now
+        Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      end
+
+      # do not use directly!
+      def lookup(key, ttl)
+        return unless @store.key?(key)
+
+        value = @store[key]
+
+        return if value.empty?
+
+        return unless value[:ttl] > ttl
+
+        value[:payload]
+      end
     end
-
-    payload, ttl = block.call
-
-    return payload unless ttl
-
-    @store_mutex.synchronize do
-      # given that the block call triggers network, and two requests for the same key be processed
-      # at the same time, this ensures the first one wins.
-      return @store[key][:payload] if @store[key] && @store[key][:ttl] > now
-
-      @store[key] = { payload: payload, ttl: now + (ttl || DEFAULT_TTL) }
-    end
-    @store[key][:payload]
-  end
-
-  def uncache(key)
-    @store_mutex.synchronize do
-      @store.delete(key)
-    end
-  end
-
-  private
-
-  def now
-    Process.clock_gettime(Process::CLOCK_MONOTONIC)
-  end
-
-  # do not use directly!
-  def lookup(key, ttl)
-    return unless @store.key?(key)
-
-    value = @store[key]
-
-    return if value.empty?
-
-    return unless value[:ttl] > ttl
-
-    value[:payload]
   end
 end
