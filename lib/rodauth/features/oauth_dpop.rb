@@ -69,7 +69,7 @@ module Rodauth
         authorization_required if oauth_dpop_bound_access_tokens
 
         # Specifically, such a protected resource MUST reject a DPoP-bound access token received as a bearer token
-        redirect_response_error("access_token_dpop_bound") if authorization_token && authorization_token.dig("cnf", "jkt")
+        redirect_response_error("access_token_dpop_bound") if authorization_token&.dig("cnf", "jkt")
 
         return super
       end

@@ -165,7 +165,7 @@ module Rodauth
 
         return claims unless verify_aud
 
-        return unless claims["aud"] && claims["aud"].one? { |aud| request.url.starts_with?(aud) }
+        return unless claims["aud"]&.one? { |aud| request.url.starts_with?(aud) }
 
         claims
       end
