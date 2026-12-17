@@ -60,9 +60,6 @@ Style/CommentedKeyword:
 Style/OptionalBooleanParameter:
   Enabled: false
 
-Style/RedundantArgument:
-  Enabled: false
-
 Style/StringLiterals:
   EnforcedStyle: double_quotes
 

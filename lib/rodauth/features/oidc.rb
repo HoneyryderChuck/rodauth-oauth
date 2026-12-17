@@ -129,7 +129,7 @@ module Rodauth
 
           throw_json_response_error(oauth_authorization_required_error_status, "invalid_token") unless claims
 
-          oauth_scopes = claims["scope"].split(" ")
+          oauth_scopes = claims["scope"].split
 
           throw_json_response_error(oauth_authorization_required_error_status, "invalid_token") unless oauth_scopes.include?("openid")
 
@@ -264,7 +264,7 @@ module Rodauth
     if defined?(::I18n)
       def before_authorize_route
         if (ui_locales = param_or_nil("ui_locales"))
-          ui_locales = ui_locales.split(" ").map(&:to_sym)
+          ui_locales = ui_locales.split.map(&:to_sym)
           ui_locales &= ::I18n.available_locales
 
           ::I18n.locale = ui_locales.first unless ui_locales.empty?
@@ -344,7 +344,7 @@ module Rodauth
       # is using a response_type value that would result in an
       # Authorization Code
       if sc&.include?("offline_access") && !(param_or_nil("prompt") == "consent" &&
-                (response_type = param_or_nil("response_type")) && response_type.split(" ").include?("code"))
+                (response_type = param_or_nil("response_type")) && response_type.split.include?("code"))
         sc.delete("offline_access")
 
         request.params["scope"] = sc.join(" ")
@@ -395,7 +395,7 @@ module Rodauth
 
         unless identifier_uri
           identifier_uri = client_application[oauth_applications_redirect_uri_column]
-          identifier_uri = identifier_uri.split(" ")
+          identifier_uri = identifier_uri.split
           # If the Client has not provided a value for sector_identifier_uri in Dynamic Client Registration
           # [OpenID.Registration], the Sector Identifier used for pairwise identifier calculation is the host
           # component of the registered redirect_uri. If there are multiple hostnames in the registered redirect_uris,
@@ -478,7 +478,7 @@ module Rodauth
     def try_acr_values
       return unless (acr_values = param_or_nil("acr_values"))
 
-      acr_values.split(" ").each do |acr_value|
+      acr_values.split.each do |acr_value|
         next unless oauth_acr_values_supported.include?(acr_value)
 
         case acr_value
@@ -643,7 +643,7 @@ module Rodauth
 
       oidc_scopes, additional_scopes = scopes_by_claim.keys.partition { |key| OIDC_SCOPES_MAP.key?(key) }
 
-      claims_locales = claims_locales.split(" ").map(&:to_sym) if claims_locales
+      claims_locales = claims_locales.split.map(&:to_sym) if claims_locales
 
       unless oidc_scopes.empty?
         get_oidc_param = proxy_get_param(:get_oidc_param, claims, claims_locales, additional_claims_info)

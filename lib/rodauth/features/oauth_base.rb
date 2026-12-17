@@ -226,7 +226,7 @@ module Rodauth
       when Array
         scope
       when String
-        scope.split(" ")
+        scope.split
       end
     end
 
@@ -234,7 +234,7 @@ module Rodauth
       param_or_nil("redirect_uri") || begin
         return unless oauth_application
 
-        redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split(" ")
+        redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split
         redirect_uris.size == 1 ? redirect_uris.first : nil
       end
     end

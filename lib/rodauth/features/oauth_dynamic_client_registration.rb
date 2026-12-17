@@ -220,7 +220,7 @@ module Rodauth
           value = JSON.dump(value)
         when "scope"
           register_throw_json_response_error("invalid_client_metadata", register_invalid_param_message(value)) unless value.is_a?(String)
-          scopes = value.split(" ") - oauth_application_scopes
+          scopes = value.split - oauth_application_scopes
           register_throw_json_response_error("invalid_client_metadata", register_invalid_scopes_message(value)) unless scopes.empty?
           key = oauth_applications_scopes_column
           # verify if in range
@@ -450,9 +450,9 @@ module Rodauth
 
         case k
         when "redirect_uri"
-          hash["redirect_uris"] = value.split(" ")
+          hash["redirect_uris"] = value.split
         when "token_endpoint_auth_method", "grant_types", "response_types", "request_uris", "post_logout_redirect_uris"
-          hash[k] = value.split(" ")
+          hash[k] = value.split
         when "scopes"
           hash["scope"] = value
         when "jwks"

@@ -123,7 +123,7 @@ module Rodauth
     end
 
     def validate_redirect_uri_param
-      redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split(" ")
+      redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split
 
       if (redirect_uri = param_or_nil("redirect_uri"))
         normalized_redirect_uri = normalize_redirect_uri_for_comparison(redirect_uri)

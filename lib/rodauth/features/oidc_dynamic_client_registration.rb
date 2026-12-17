@@ -87,7 +87,7 @@ module Rodauth
             end
             uris = JSON.parse(response.body)
 
-            if uris != @oauth_application_params[oauth_applications_redirect_uri_column].split(" ")
+            if uris != @oauth_application_params[oauth_applications_redirect_uri_column].split
               register_throw_json_response_error("invalid_client_metadata", register_invalid_param_message("sector_identifier_uri"))
             end
 

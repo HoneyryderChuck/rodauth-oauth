@@ -47,7 +47,7 @@ module Rodauth
 
       return unless token_indicators
 
-      token_indicators = token_indicators.split(" ") if token_indicators.is_a?(String)
+      token_indicators = token_indicators.split if token_indicators.is_a?(String)
 
       authorization_required unless token_indicators.any? { |resource| base_url.start_with?(resource) }
     end
@@ -78,7 +78,7 @@ module Rodauth
 
       grant_indicators = oauth_grant[oauth_grants_resource_column]
 
-      grant_indicators = grant_indicators.split(" ") if grant_indicators.is_a?(String)
+      grant_indicators = grant_indicators.split if grant_indicators.is_a?(String)
 
       redirect_response_error("invalid_target") unless (grant_indicators - resource_indicators) != grant_indicators
 
@@ -107,7 +107,7 @@ module Rodauth
 
         grant_indicators = oauth_grant[oauth_grants_resource_column]
 
-        grant_indicators = grant_indicators.split(" ") if grant_indicators.is_a?(String)
+        grant_indicators = grant_indicators.split if grant_indicators.is_a?(String)
 
         redirect_response_error("invalid_target") unless (grant_indicators - resource_indicators) != grant_indicators
 
@@ -137,7 +137,7 @@ module Rodauth
 
         token_indicators = grant[oauth_grants_resource_column]
 
-        token_indicators = token_indicators.split(" ") if token_indicators.is_a?(String)
+        token_indicators = token_indicators.split if token_indicators.is_a?(String)
 
         payload[:aud] = token_indicators
 
