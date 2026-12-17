@@ -12,11 +12,7 @@ gem "bcrypt"
 gem "rack_csrf"
 
 # frameworks
-if RUBY_VERSION < "2.6"
-  gem "capybara", "~> 3.35.0"
-else
-  gem "capybara"
-end
+gem "capybara"
 
 gem "rack"
 gem "rackup"
@@ -57,41 +53,29 @@ gem "simplecov"
 gem "json", "< 3.0.0"
 
 platform :mri, :truffleruby do
-  if RUBY_VERSION >= "3.0.0"
-    gem "debug"
-    if ENV.fetch("BUNDLE_GEMFILE", "").match(/-rails(\d+)/) &&
-       Regexp.last_match(1).to_i < 72
-      # rails 7.2 or higher supports sqlite3 v2.
-      gem "sqlite3", "~> 1.4"
-    else
-      gem "sqlite3"
-    end
-  elsif RUBY_VERSION >= "2.7.0"
-    gem "sqlite3", "< 1.7.0"
+  gem "debug"
+  if ENV.fetch("BUNDLE_GEMFILE", "").match(/-rails(\d+)/) &&
+     Regexp.last_match(1).to_i < 72
+    # rails 7.2 or higher supports sqlite3 v2.
+    gem "sqlite3", "~> 1.4"
   else
-    gem "sqlite3", "< 1.6.0"
+    gem "sqlite3"
   end
+
   gem "webauthn"
 
   gem "mysql2"
   gem "openssl"
+  gem "pg"
 
-  if RUBY_VERSION < "3.0.0"
-    gem "pg", "< 1.6.0"
-  else
-    gem "pg"
-  end
-
-  if RUBY_VERSION >= "3.0.0"
-    group :website do
-      # Docs/Website
-      gem "hanna-nouveau", require: false
-    end
+  group :website do
+    # Docs/Website
+    gem "hanna-nouveau", require: false
   end
 end
 
 platform :mri do
-  gem "rbs" if RUBY_VERSION >= "3.3.0"
+  gem "rbs"
   if RUBY_VERSION >= "3.4.0"
     gem "herb"
     gem "rubocop"
@@ -99,13 +83,11 @@ platform :mri do
   end
 end
 
-if RUBY_VERSION >= "3.0.0"
-  group :demo do
-    # For demo
-    gem "erubi"
-    gem "sassc"
-    gem "webrick"
-  end
+group :demo do
+  # For demo
+  gem "erubi"
+  gem "sassc"
+  gem "webrick"
 end
 
 platform :jruby do
