@@ -54,9 +54,6 @@ Metrics/BlockLength:
 Metrics/MethodLength:
   Max: 200
 
-Style/CommentedKeyword:
-  Enabled: false
-
 Style/OptionalBooleanParameter:
   Enabled: false
 
