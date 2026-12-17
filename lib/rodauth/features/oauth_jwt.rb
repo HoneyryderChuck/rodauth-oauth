@@ -19,7 +19,7 @@ module Rodauth
 
       authorization_required unless authorization_token
 
-      token_scopes = authorization_token["scope"].split(" ")
+      token_scopes = authorization_token["scope"].split
 
       authorization_required unless scopes.any? { |scope| token_scopes.include?(scope) }
     end
