@@ -765,7 +765,7 @@ module Rodauth
       end
       response_mode ||= "fragment" unless response_params.empty?
 
-      super(response_params, response_mode)
+      super
     end
 
     def oidc_grant_params

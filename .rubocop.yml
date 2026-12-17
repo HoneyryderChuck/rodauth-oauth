@@ -92,7 +92,7 @@ Layout/LineLength:
 Metrics/AbcSize:
   Enabled: false
 
-# TO BE WORKED ON§
+# TO BE WORKED ON
 Metrics/CyclomaticComplexity:
   Enabled: false
 
@@ -100,12 +100,6 @@ Metrics/PerceivedComplexity:
   Enabled: false
 
 Metrics/BlockNesting:
-  Enabled: false
-
-Style/MultipleComparison:
-  Enabled: false
-
-Style/SuperArguments:
   Enabled: false
 
 Style/OneClassPerFile:

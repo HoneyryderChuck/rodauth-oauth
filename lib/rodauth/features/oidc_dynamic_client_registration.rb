@@ -280,7 +280,7 @@ module Rodauth
 
       end
 
-      super(return_params)
+      super
     end
 
     def register_invalid_application_type_message(application_type)

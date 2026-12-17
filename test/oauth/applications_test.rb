@@ -198,7 +198,7 @@ class RodauthOauthApplicationsTest < RodaIntegration
   end
 
   def setup_application(*args, **kwargs, &blk)
-    super(*args, **kwargs) do |rodauth|
+    super do |rodauth|
       if blk
         blk.call(rodauth)
       else
