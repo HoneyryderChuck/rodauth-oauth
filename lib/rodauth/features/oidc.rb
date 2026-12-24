@@ -433,7 +433,7 @@ module Rodauth
 
         require_account
 
-        redirect_response_error("interaction_required") unless oidc_authorize_on_prompt_none?(account_from_session)
+        redirect_response_error("interaction_required") unless oidc_authorize_on_prompt_none?(@account)
 
         request.env["REQUEST_METHOD"] = "POST"
       when "login"
