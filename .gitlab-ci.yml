@@ -207,7 +207,7 @@ herb:analyze:
 
 coverage:
   stage: prepare
-  coverage: '/coverage: \d+ \/ \d+ \((\d+.\d+\%)/'
+  coverage: '/Line coverage: \d+ \/ \d+ \((\d+.\d+\%)/'
   before_script:
     - gem install simplecov --no-doc
     - find coverage -name "*resultset.json" -exec sed -i 's?/home?'`pwd`'?' {} \;
