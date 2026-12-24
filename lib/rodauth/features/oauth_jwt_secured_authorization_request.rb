@@ -21,7 +21,7 @@ module Rodauth
 
     translatable_method :oauth_invalid_request_object_message, "request object is invalid"
 
-    auth_value_method :max_param_bytesize, nil if Rodauth::VERSION >= "2.26.0"
+    auth_value_method :max_param_bytesize, nil
 
     if respond_to?(:uses_instance_variables)
       uses_instance_variables(

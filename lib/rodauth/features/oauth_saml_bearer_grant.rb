@@ -10,7 +10,7 @@ module Rodauth
     auth_value_method :oauth_saml_name_identifier_format, "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
     auth_value_method :oauth_saml_idp_cert_check_expiration, true
 
-    auth_value_method :max_param_bytesize, nil if Rodauth::VERSION >= "2.26.0"
+    auth_value_method :max_param_bytesize, nil
 
     auth_value_method :oauth_saml_settings_table, :oauth_saml_settings
     %i[

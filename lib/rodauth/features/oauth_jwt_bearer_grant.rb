@@ -6,7 +6,7 @@ module Rodauth
   Feature.define(:oauth_jwt_bearer_grant, :OauthJwtBearerGrant) do
     depends :oauth_assertion_base, :oauth_jwt
 
-    auth_value_method :max_param_bytesize, nil if Rodauth::VERSION >= "2.26.0"
+    auth_value_method :max_param_bytesize, nil
 
     auth_methods(
       :require_oauth_application_from_jwt_bearer_assertion_issuer,

@@ -2,11 +2,6 @@
 
 require "rodauth/oauth"
 
-# simplecov:enable
-raise LoadError, "the `:oidc_frontchannel_logout` requires rodauth 2.32.0 or higher" if Rodauth::VERSION < "2.32.0"
-
-# simplecov:disable
-
 module Rodauth
   Feature.define(:oidc_frontchannel_logout, :OidFrontchannelLogout) do
     depends :logout, :oidc_logout_base

@@ -29,7 +29,7 @@ gem "rodauth"
 gem "sequel"
 
 # Demo-only
-gem "omniauth_openid_connect" if RUBY_VERSION >= "2.7.0"
+gem "omniauth_openid_connect"
 
 # Tests/Debug
 gem "json-schema"
