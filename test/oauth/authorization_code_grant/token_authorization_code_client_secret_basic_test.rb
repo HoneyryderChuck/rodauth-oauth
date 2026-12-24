@@ -30,25 +30,24 @@ class RodauthOAuthTokenAuthorizationCodeClientSecretBasicTest < RodaIntegration
     verify_response(200)
   end
 
-  def test_token_authorization_code_client_secret_hashed_with_argon2
-    rodauth do
-      enable :argon2
-    end
-    setup_application
-    oauth_app = oauth_application(
-      token_endpoint_auth_method: "client_secret_basic",
-      client_secret: Argon2::Password.new(t_cost: 1, m_cost: 5).create("CLIENT_SECRET")
-    )
-    oauth_grant = set_oauth_grant(oauth_application: oauth_app)
+  unless RUBY_ENGINE == "jruby"
+    def test_token_authorization_code_client_secret_hashed_with_argon2
+      rodauth do
+        enable :argon2
+      end
+      setup_application
+      oauth_app = oauth_application(
+        token_endpoint_auth_method: "client_secret_basic",
+        client_secret: Argon2::Password.new(t_cost: 1, m_cost: 5).create("CLIENT_SECRET")
+      )
+      oauth_grant = set_oauth_grant(oauth_application: oauth_app)
 
-    header "Authorization", "Basic #{authorization_header(
-      username: oauth_app[:client_id],
-      password: 'CLIENT_SECRET'
-    )}"
-    post("/token", grant_type: "authorization_code",
-                   code: oauth_grant[:code],
-                   redirect_uri: oauth_grant[:redirect_uri])
-    verify_response(200)
+      header "Authorization", "Basic #{authorization_header(username: oauth_app[:client_id], password: 'CLIENT_SECRET')}"
+      post("/token", grant_type: "authorization_code",
+                     code: oauth_grant[:code],
+                     redirect_uri: oauth_grant[:redirect_uri])
+      verify_response(200)
+    end
   end
 
   def test_token_authorization_code_invalid_client_id

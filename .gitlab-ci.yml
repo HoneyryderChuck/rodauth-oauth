@@ -114,10 +114,10 @@ truffleruby:
   <<: *test_services
   allow_failure: true
   before_script:
-    - dnf install -y git libxslt-devel libxml2-devel sqlite-devel postgresql-devel xz
-    - dnf install mariadb-devel
+    - *install_deps
     - *before_script
-  image: "ghcr.io/graalvm/truffleruby-community:latest"
+    - *prepare_dbs
+  image: "ghcr.io/truffleruby/truffleruby:latest"
   script:
     - *truffletest
   artifacts:
@@ -207,7 +207,7 @@ herb:analyze:
 
 coverage:
   stage: prepare
-  coverage: '/coverage: \d+ \/ \d+ \((\d+.\d+\%)/'
+  coverage: '/Line coverage: \d+ \/ \d+ \((\d+.\d+\%)/'
   before_script:
     - gem install simplecov --no-doc
     - find coverage -name "*resultset.json" -exec sed -i 's?/home?'`pwd`'?' {} \;
