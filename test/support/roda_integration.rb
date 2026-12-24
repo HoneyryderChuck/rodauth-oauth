@@ -136,6 +136,7 @@ class RodaIntegration < Minitest::Test
       oauth_grants_token_hash_column nil
       oauth_grants_refresh_token_hash_column nil
       hmac_secret "SECRET"
+      domain "www.example.com"
       already_logged_in { redirect "/" }
     end
     roda(json ? :json : nil) do |r|

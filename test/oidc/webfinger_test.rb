@@ -31,7 +31,7 @@ class RodauthOauthOidcWebfingerTest < OIDCIntegration
       "subject" => account[:email],
       "links" => [{
         "rel" => "http://openid.net/specs/connect/1.0/issuer",
-        "href" => "http://example.org"
+        "href" => "http://www.example.com"
       }]
     }
   end

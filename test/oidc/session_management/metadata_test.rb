@@ -17,8 +17,8 @@ class RodauthOauthOidcSessionManagementServerMetadataTest < OIDCIntegration
 
     assert last_response.status == 200
     assert last_response.headers["Content-Type"] == "application/json"
-    assert json_body["issuer"] == "http://example.org"
-    assert json_body["check_session_iframe"] == "http://example.org/check-session"
+    assert json_body["issuer"] == "http://www.example.com"
+    assert json_body["check_session_iframe"] == "http://www.example.com/check-session"
   end
 
   private

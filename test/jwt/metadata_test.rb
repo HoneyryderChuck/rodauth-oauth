@@ -16,7 +16,7 @@ class RodauthOauthJwtServerMetadataTest < JWTIntegration
 
     assert last_response.status == 200
     assert json_body["token_endpoint_auth_signing_alg_values_supported"] == %w[RS256 RS512]
-    assert json_body["jwks_uri"] == "http://example.org/jwks"
+    assert json_body["jwks_uri"] == "http://www.example.com/jwks"
   end
 
   def test_oauth_jwt_bearer_metadata
