@@ -90,7 +90,7 @@ class RodaIntegration < Minitest::Test
     opts
   end
 
-  def roda(type = nil, &block)
+  def roda(type = nil, &)
     jwt_only = type == :jwt
 
     app = Class.new(Base)
@@ -111,7 +111,7 @@ class RodaIntegration < Minitest::Test
         instance_exec(&rodauth_block)
       end
     end
-    app.route(&block)
+    app.route(&)
     app.precompile_rodauth_templates unless @no_precompile
     self.app = app
   end
@@ -127,6 +127,7 @@ class RodaIntegration < Minitest::Test
   def setup_application(*features, json: false)
     features = Array(oauth_feature) + features
     scopes = test_scopes
+    secret = secret_code
     rodauth do
       db DB
       enable :login, :logout, :http_basic_auth, *features
@@ -135,7 +136,8 @@ class RodaIntegration < Minitest::Test
       oauth_application_scopes scopes
       oauth_grants_token_hash_column nil
       oauth_grants_refresh_token_hash_column nil
-      hmac_secret "SECRET"
+      hmac_secret secret
+      domain "www.example.com"
       already_logged_in { redirect "/" }
     end
     roda(json ? :json : nil) do |r|
@@ -235,6 +237,10 @@ class RodaIntegration < Minitest::Test
     verify_token_common_response(data)
     assert data["access_token"] == oauth_grant[:token]
     assert data["refresh_token"] == oauth_grant[:refresh_token]
+  end
+
+  def secret_code
+    "SECRET" * 8
   end
 
   parallelize_me! if ENV.key?("PARALLEL") && ENV["PARALLEL"] == "1"

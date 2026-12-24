@@ -226,7 +226,7 @@ module Rodauth
       when Array
         scope
       when String
-        scope.split(" ")
+        scope.split
       end
     end
 
@@ -234,7 +234,7 @@ module Rodauth
       param_or_nil("redirect_uri") || begin
         return unless oauth_application
 
-        redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split(" ")
+        redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split
         redirect_uris.size == 1 ? redirect_uris.first : nil
       end
     end
@@ -594,7 +594,7 @@ module Rodauth
           oauth_grants_unique_columns,
           grant_params.merge(update_params),
           Sequel.expr(Sequel[oauth_grants_table][oauth_grants_expires_in_column]) > Sequel::CURRENT_TIMESTAMP,
-          Hash[to_update_if_null]
+          to_update_if_null.to_h
         )
 
         # if the previous operation didn't return a row, it means that the conditions
@@ -606,7 +606,7 @@ module Rodauth
       else
 
         if oauth_reuse_access_token
-          unique_conds = Hash[oauth_grants_unique_columns.map { |column| [column, update_params[column]] }]
+          unique_conds = oauth_grants_unique_columns.to_h { |column| [column, update_params[column]] }
           valid_token_ds = valid_oauth_grant_ds(unique_conds)
           if oauth_grants_token_hash_column
             valid_token_ds.exclude(oauth_grants_token_hash_column => nil)

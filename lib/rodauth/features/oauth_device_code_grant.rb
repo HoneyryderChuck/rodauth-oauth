@@ -202,7 +202,7 @@ module Rodauth
       update_params[oauth_grants_user_code_column] = nil
       update_params.merge!(resource_params)
 
-      super(grant_params, update_params)
+      super
     end
 
     def oauth_server_metadata_body(*)

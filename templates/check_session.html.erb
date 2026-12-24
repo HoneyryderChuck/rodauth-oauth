@@ -14,7 +14,10 @@
       value="<%= rodauth.oauth_oidc_user_agent_state_cookie_key %>"
     >
 
-    <script type="text/javascript">
+    <script
+      nonce="<%= rodauth.scope.content_security_policy_nonce %>"
+      type="text/javascript"
+    >
       window.addEventListener("message", receiveMessage, false);
 
       function receiveMessage(e) { // e.data has client_id and session_state

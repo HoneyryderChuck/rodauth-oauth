@@ -106,10 +106,6 @@ class JWTIntegration < RodaIntegration
   end
 
   def example_origin
-    if respond_to?(:last_response)
-      "http://example.org"
-    else
-      "http://www.example.com"
-    end
+    "http://www.example.com"
   end
 end

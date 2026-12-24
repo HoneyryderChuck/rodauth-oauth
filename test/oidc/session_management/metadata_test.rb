@@ -17,8 +17,8 @@ class RodauthOauthOidcSessionManagementServerMetadataTest < OIDCIntegration
 
     assert last_response.status == 200
     assert last_response.headers["Content-Type"] == "application/json"
-    assert json_body["issuer"] == "http://example.org"
-    assert json_body["check_session_iframe"] == "http://example.org/check-session"
+    assert json_body["issuer"] == "http://www.example.com"
+    assert json_body["check_session_iframe"] == "http://www.example.com/check-session"
   end
 
   private
@@ -27,7 +27,7 @@ class RodauthOauthOidcSessionManagementServerMetadataTest < OIDCIntegration
     %i[oidc oidc_session_management]
   end
 
-  def setup_application(*args, **kwargs)
-    super(*args, **kwargs, &:load_openid_configuration_route)
+  def setup_application(*, **)
+    super(*, **, &:load_openid_configuration_route)
   end
 end

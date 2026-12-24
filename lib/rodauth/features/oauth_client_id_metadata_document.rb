@@ -30,27 +30,25 @@ module Rodauth
         @client_id_lookup = false
 
         # rewrite metadata params into column names
-        create_params = Hash[
-          client_metadata.map do |k, v|
-            k = case k
-                when :redirect_uris
-                  v = v.join(" ")
-                  :redirect_uri
-                when :client_uri
-                  :homepage_url
-                when :grant_types, :response_types, :contacts
-                  v = v.join(" ")
-                  k
-                when :client_name
-                  :name
-                when :scope
-                  :scopes
-                else
-                  k
-                end
-            [send(:"oauth_applications_#{k}_column"), v]
-          end
-        ]
+        create_params = client_metadata.to_h do |k, v|
+          k = case k
+              when :redirect_uris
+                v = v.join(" ")
+                :redirect_uri
+              when :client_uri
+                :homepage_url
+              when :grant_types, :response_types, :contacts
+                v = v.join(" ")
+                k
+              when :client_name
+                :name
+              when :scope
+                :scopes
+              else
+                k
+              end
+          [send(:"oauth_applications_#{k}_column"), v]
+        end
 
         applications_ds = db[oauth_applications_table]
         application_columns = applications_ds.columns

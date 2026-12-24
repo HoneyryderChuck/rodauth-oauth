@@ -402,7 +402,7 @@ module Rodauth
 
           return token unless encryption_algorithm && encryption_method
 
-          if jwks && jwks.any? { |k| k[:use] == "enc" }
+          if jwks&.any? { |k| k[:use] == "enc" }
             JWE.__rodauth_oauth_encrypt_from_jwks(token, jwks, alg: encryption_algorithm, enc: encryption_method)
           elsif jwe_key
             jwe_key = jwe_key.first if jwe_key.is_a?(Array)
@@ -517,7 +517,7 @@ module Rodauth
           jwe_key: oauth_jwt_jwe_keys[[jws_encryption_algorithm, jws_encryption_method]] || oauth_jwt_jwe_keys.values.first,
           **args
         )
-          token = if jwks && jwks.any? { |k| k[:use] == "enc" }
+          token = if jwks&.any? { |k| k[:use] == "enc" }
                     JWE.__rodauth_oauth_decrypt_from_jwks(token, jwks, alg: jws_encryption_algorithm, enc: jws_encryption_method)
                   elsif jwe_key
                     jwe_key = jwe_key.first if jwe_key.is_a?(Array)

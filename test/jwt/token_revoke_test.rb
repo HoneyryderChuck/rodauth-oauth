@@ -6,8 +6,9 @@ class RodauthOauthJwtTokenRevokeTest < JWTIntegration
   include Rack::Test::Methods
 
   def test_revoke_access_token
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application(:oauth_token_revocation)
     login
@@ -28,8 +29,9 @@ class RodauthOauthJwtTokenRevokeTest < JWTIntegration
   end
 
   def test_revoke_refresh_token
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application(:oauth_token_revocation)
     login
@@ -60,8 +62,8 @@ class RodauthOauthJwtTokenRevokeTest < JWTIntegration
     header "Accept", "application/json"
   end
 
-  def post(uri, params = {}, _env = {}, &block)
+  def post(uri, params = {}, _env = {}, &)
     header "Content-Type", "application/json"
-    super(uri, {}, { input: params.to_json }, &block)
+    super(uri, {}, { input: params.to_json }, &)
   end
 end

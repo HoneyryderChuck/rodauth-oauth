@@ -25,9 +25,9 @@ class RodauthOauthDeviceGrantAuthorizeTest < RodaIntegration
     assert json_body == {
       "device_code" => device_grant[:code],
       "user_code" => device_grant[:user_code],
-      "verification_uri" => "http://example.org/device",
+      "verification_uri" => "http://www.example.com/device",
       "verification_uri_complete" =>
-          "http://example.org/device?user_code=#{device_grant[:user_code]}",
+          "http://www.example.com/device?user_code=#{device_grant[:user_code]}",
       "expires_in" => 5 * 60,
       "interval" => 5
     }
@@ -55,9 +55,9 @@ class RodauthOauthDeviceGrantAuthorizeTest < RodaIntegration
     assert json_body == {
       "device_code" => device_grant[:code],
       "user_code" => device_grant[:user_code],
-      "verification_uri" => "http://example.org/device",
+      "verification_uri" => "http://www.example.com/device",
       "verification_uri_complete" =>
-          "http://example.org/device?user_code=#{device_grant[:user_code]}",
+          "http://www.example.com/device?user_code=#{device_grant[:user_code]}",
       "expires_in" => 5 * 60,
       "interval" => 5
     }

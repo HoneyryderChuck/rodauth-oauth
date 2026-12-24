@@ -65,7 +65,7 @@ class RodauthOauthJwtPushedAuthorizationRequestParTest < JWTIntegration
   def generate_signed_request(application, signing_key: OpenSSL::PKey::RSA.generate(2048), encryption_key: nil, **extra_claims)
     claims = {
       iss: application[:client_id],
-      aud: "http://example.org",
+      aud: "http://www.example.com",
       response_mode: "query",
       response_type: "code",
       client_id: application[:client_id],

@@ -99,12 +99,12 @@ class RodauthJwtAuthorizeTest < JWTIntegration
 
   private
 
-  def setup_application(*args, **kwargs)
+  def setup_application(*, **)
     rodauth do
       oauth_response_mode "query"
       enable :json
     end
-    super(*args, json: true, **kwargs)
+    super(*, json: true, **)
     header "Accept", "application/json"
     header "Content-Type", "application/json"
   end

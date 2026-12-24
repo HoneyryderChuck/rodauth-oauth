@@ -86,7 +86,7 @@ module Rodauth
 
               throw(:default_logout_redirect, oauth_invalid_client_message) unless oauth_application
 
-              post_logout_redirect_uris = oauth_application[oauth_applications_post_logout_redirect_uris_column].split(" ")
+              post_logout_redirect_uris = oauth_application[oauth_applications_post_logout_redirect_uris_column].split
 
               unless post_logout_redirect_uris.include?(post_logout_redirect_uri)
                 throw(:default_logout_redirect,

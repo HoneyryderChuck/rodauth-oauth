@@ -31,14 +31,14 @@ class RodauthOauthOidcWebfingerTest < OIDCIntegration
       "subject" => account[:email],
       "links" => [{
         "rel" => "http://openid.net/specs/connect/1.0/issuer",
-        "href" => "http://example.org"
+        "href" => "http://www.example.com"
       }]
     }
   end
 
   private
 
-  def setup_application(*args, **kwargs)
-    super(*args, **kwargs, &:load_webfinger_route)
+  def setup_application(*, **)
+    super(*, **, &:load_webfinger_route)
   end
 end

@@ -103,7 +103,7 @@ class RodauthOauthOidcServerMetadataTest < OIDCIntegration
     assert last_response.status == 200
 
     validate_metadata(json_body)
-    assert json_body["end_session_endpoint"] == "http://example.org/oidc-logout"
+    assert json_body["end_session_endpoint"] == "http://www.example.com/oidc-logout"
   end
 
   def test_oidc_metadata_openid_configuration_frontchannel_logout
@@ -133,21 +133,21 @@ class RodauthOauthOidcServerMetadataTest < OIDCIntegration
 
   private
 
-  def setup_application(*args, **kwargs)
+  def setup_application(*, **)
     rodauth do
       get_oidc_account_last_login_at do
         Time.now - 60
       end
     end
-    super(*args, **kwargs, &:load_openid_configuration_route)
+    super(*, **, &:load_openid_configuration_route)
   end
 
   def validate_metadata(json_body)
-    assert json_body["issuer"] == "http://example.org"
-    assert json_body["authorization_endpoint"] == "http://example.org/authorize"
-    assert json_body["token_endpoint"] == "http://example.org/token"
-    assert json_body["userinfo_endpoint"] == "http://example.org/userinfo"
-    assert json_body["jwks_uri"] == "http://example.org/jwks"
+    assert json_body["issuer"] == "http://www.example.com"
+    assert json_body["authorization_endpoint"] == "http://www.example.com/authorize"
+    assert json_body["token_endpoint"] == "http://www.example.com/token"
+    assert json_body["userinfo_endpoint"] == "http://www.example.com/userinfo"
+    assert json_body["jwks_uri"] == "http://www.example.com/jwks"
     assert json_body["response_modes_supported"] == %w[query form_post fragment]
     assert json_body["grant_types_supported"] == %w[refresh_token authorization_code implicit]
     assert json_body["subject_types_supported"] == %w[public pairwise]

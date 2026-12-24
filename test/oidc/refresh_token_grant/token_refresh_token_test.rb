@@ -66,7 +66,7 @@ class RodauthOAuthOIDCRefreshTokenTest < OIDCIntegration
          refresh_token: oauth_grant[:refresh_token])
 
     verify_response
-    verify_access_token_response(json_body, oauth_grant, "SECRET", "HS256")
+    verify_access_token_response(json_body, oauth_grant, secret_code, "HS256")
     verify_refresh_token_response(json_body, oauth_grant)
     assert json_body["refresh_token"] == oauth_grant[:refresh_token]
   end
@@ -88,7 +88,7 @@ class RodauthOAuthOIDCRefreshTokenTest < OIDCIntegration
 
     verify_response
     oauth_grant = verify_oauth_grant
-    verify_access_token_response(json_body, oauth_grant, "SECRET", "HS256")
+    verify_access_token_response(json_body, oauth_grant, secret_code, "HS256")
     verify_refresh_token_response(json_body, prev_grant)
     assert json_body["refresh_token"] == "REFRESH_TOKEN"
     assert prev_grant[:refresh_token_hash] == oauth_grant[:refresh_token_hash]
@@ -110,7 +110,7 @@ class RodauthOAuthOIDCRefreshTokenTest < OIDCIntegration
 
     verify_response
     oauth_grant = verify_oauth_grant
-    verify_access_token_response(json_body, oauth_grant, "SECRET", "HS256")
+    verify_access_token_response(json_body, oauth_grant, secret_code, "HS256")
     verify_refresh_token_response(json_body, prev_grant)
     assert json_body["refresh_token"] == oauth_grant[:refresh_token]
   end
@@ -135,7 +135,7 @@ class RodauthOAuthOIDCRefreshTokenTest < OIDCIntegration
     # previous token gets revoked
     assert db[:oauth_grants].one?
 
-    verify_access_token_response(json_body, oauth_grant_with_token, "SECRET", "HS256")
+    verify_access_token_response(json_body, oauth_grant_with_token, secret_code, "HS256")
 
     # invalidates all tokens generated from that token
     @json_body = nil
@@ -154,8 +154,9 @@ class RodauthOAuthOIDCRefreshTokenTest < OIDCIntegration
   private
 
   def setup_application(*, **)
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     super
     header "Accept", "application/json"

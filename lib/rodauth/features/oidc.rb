@@ -129,7 +129,7 @@ module Rodauth
 
           throw_json_response_error(oauth_authorization_required_error_status, "invalid_token") unless claims
 
-          oauth_scopes = claims["scope"].split(" ")
+          oauth_scopes = claims["scope"].split
 
           throw_json_response_error(oauth_authorization_required_error_status, "invalid_token") unless oauth_scopes.include?("openid")
 
@@ -264,7 +264,7 @@ module Rodauth
     if defined?(::I18n)
       def before_authorize_route
         if (ui_locales = param_or_nil("ui_locales"))
-          ui_locales = ui_locales.split(" ").map(&:to_sym)
+          ui_locales = ui_locales.split.map(&:to_sym)
           ui_locales &= ::I18n.available_locales
 
           ::I18n.locale = ui_locales.first unless ui_locales.empty?
@@ -343,8 +343,8 @@ module Rodauth
       # MUST ignore the offline_access request unless the Client
       # is using a response_type value that would result in an
       # Authorization Code
-      if sc && sc.include?("offline_access") && !(param_or_nil("prompt") == "consent" &&
-                (response_type = param_or_nil("response_type")) && response_type.split(" ").include?("code"))
+      if sc&.include?("offline_access") && !(param_or_nil("prompt") == "consent" &&
+                (response_type = param_or_nil("response_type")) && response_type.split.include?("code"))
         sc.delete("offline_access")
 
         request.params["scope"] = sc.join(" ")
@@ -395,7 +395,7 @@ module Rodauth
 
         unless identifier_uri
           identifier_uri = client_application[oauth_applications_redirect_uri_column]
-          identifier_uri = identifier_uri.split(" ")
+          identifier_uri = identifier_uri.split
           # If the Client has not provided a value for sector_identifier_uri in Dynamic Client Registration
           # [OpenID.Registration], the Sector Identifier used for pairwise identifier calculation is the host
           # component of the registered redirect_uri. If there are multiple hostnames in the registered redirect_uris,
@@ -433,7 +433,7 @@ module Rodauth
 
         require_account
 
-        redirect_response_error("interaction_required") unless oidc_authorize_on_prompt_none?(account_from_session)
+        redirect_response_error("interaction_required") unless oidc_authorize_on_prompt_none?(@account)
 
         request.env["REQUEST_METHOD"] = "POST"
       when "login"
@@ -448,7 +448,7 @@ module Rodauth
         clear_session
         set_session_value(login_redirect_session_key, request.fullpath)
 
-        login_cookie_opts = Hash[oauth_prompt_login_cookie_options]
+        login_cookie_opts = oauth_prompt_login_cookie_options.to_h.dup
         login_cookie_opts[:value] = "login"
         if oauth_prompt_login_interval
           login_cookie_opts[:expires] = convert_timestamp(Time.now + oauth_prompt_login_interval) # 15 minutes
@@ -478,7 +478,7 @@ module Rodauth
     def try_acr_values
       return unless (acr_values = param_or_nil("acr_values"))
 
-      acr_values.split(" ").each do |acr_value|
+      acr_values.split.each do |acr_value|
         next unless oauth_acr_values_supported.include?(acr_value)
 
         case acr_value
@@ -566,7 +566,7 @@ module Rodauth
       # OpenID Connect Core 1.0's 5.4 Requesting Claims using Scope Values:
       # If standard claims (profile, email, etc) are requested as scope values in the Authorization Request,
       # include in the response.
-      include_claims ||= (OIDC_SCOPES_MAP.keys & oauth_scopes).any?
+      include_claims ||= OIDC_SCOPES_MAP.keys.intersect?(oauth_scopes)
 
       # However, when no Access Token is issued (which is the case for the response_type value id_token),
       # the resulting Claims are returned in the ID Token.
@@ -643,7 +643,7 @@ module Rodauth
 
       oidc_scopes, additional_scopes = scopes_by_claim.keys.partition { |key| OIDC_SCOPES_MAP.key?(key) }
 
-      claims_locales = claims_locales.split(" ").map(&:to_sym) if claims_locales
+      claims_locales = claims_locales.split.map(&:to_sym) if claims_locales
 
       unless oidc_scopes.empty?
         get_oidc_param = proxy_get_param(:get_oidc_param, claims, claims_locales, additional_claims_info)
@@ -676,14 +676,14 @@ module Rodauth
         lambda do |account, param, cl = claims|
           additional_info = additional_claims_info[param] || EMPTY_HASH
           value = additional_info["value"] || meth[account, param]
-          value = nil if additional_info["values"] && additional_info["values"].include?(value)
+          value = nil if additional_info["values"]&.include?(value)
           cl[param] = value unless value.nil?
         end
       elsif claims_locales.nil?
         lambda do |account, param, cl = claims|
           additional_info = additional_claims_info[param] || EMPTY_HASH
           value = additional_info["value"] || meth[account, param, nil]
-          value = nil if additional_info["values"] && additional_info["values"].include?(value)
+          value = nil if additional_info["values"]&.include?(value)
           cl[param] = value unless value.nil?
         end
       else
@@ -691,7 +691,7 @@ module Rodauth
           claims_values = claims_locales.map do |locale|
             additional_info = additional_claims_info[param] || EMPTY_HASH
             value = additional_info["value"] || meth[account, param, locale]
-            value = nil if additional_info["values"] && additional_info["values"].include?(value)
+            value = nil if additional_info["values"]&.include?(value)
             value
           end.compact
 
@@ -765,7 +765,7 @@ module Rodauth
       end
       response_mode ||= "fragment" unless response_params.empty?
 
-      super(response_params, response_mode)
+      super
     end
 
     def oidc_grant_params

@@ -10,7 +10,7 @@
 # See https://github.com/rubocop-hq/rubocop/blob/master/manual/configuration.md
 AllCops:
   NewCops: enable
-  TargetRubyVersion: 2.7
+  TargetRubyVersion: 3.3
   Include:
     - lib/**/*.rb
     - test/**/*.rb
@@ -45,54 +45,6 @@ Bundler/DuplicatedGem:
 Metrics/ModuleLength:
   Enabled: false
 
-Layout/SpaceAroundMethodCallOperator:
-  Enabled: true
-
-Lint/RaiseException:
-  Enabled: true
-
-Lint/StructNewOverride:
-  Enabled: true
-
-Lint/DeprecatedOpenSSLConstant:
-  Enabled: true
-
-Lint/MixedRegexpCaptureTypes:
-  Enabled: true
-
-Lint/BinaryOperatorWithIdenticalOperands:
-  Enabled: true
-
-Lint/DuplicateElsifCondition:
-  Enabled: true
-
-Lint/DuplicateRescueException:
-  Enabled: true
-
-Lint/EmptyConditionalBody:
-  Enabled: true
-
-Lint/FloatComparison:
-  Enabled: true
-
-Lint/MissingSuper:
-  Enabled: true
-
-Lint/OutOfRangeRegexpRef:
-  Enabled: true
-
-Lint/SelfAssignment:
-  Enabled: true
-
-Lint/TopLevelReturnWithArgument:
-  Enabled: true
-
-Lint/UnreachableLoop:
-  Enabled: true
-
-Style/ExponentialNotation:
-  Enabled: true
-
 Style/Documentation:
   Enabled: false
 
@@ -102,85 +54,13 @@ Metrics/BlockLength:
 Metrics/MethodLength:
   Max: 200
 
-Style/HashEachMethods:
-  Enabled: true
-
-Style/HashTransformKeys:
-  Enabled: true
-
-Style/HashTransformValues:
-  Enabled: true
-
-Style/CommentedKeyword:
-  Enabled: false
-
-Style/RedundantRegexpCharacterClass:
-  Enabled: false
-
-Style/RedundantRegexpEscape:
-  Enabled: false
-
-Style/ClassAndModuleChildren:
-  Enabled: false
-
-Style/AccessorGrouping:
-  Enabled: true
-
-Style/ArrayCoercion:
-  Enabled: true
-
-Style/BisectedAttrAccessor:
-  Enabled: true
-
-Style/CaseLikeIf:
-  Enabled: true
-
-Style/ExplicitBlockArgument:
-  Enabled: true
-
-Style/GlobalStdStream:
-  Enabled: true
-
-Style/HashAsLastArrayItem:
-  Enabled: true
-
-Style/HashLikeCase:
-  Enabled: true
-
 Style/OptionalBooleanParameter:
-  Enabled: false
-
-Style/RedundantAssignment:
-  Enabled: true
-
-Style/RedundantFetchBlock:
-  Enabled: true
-
-Style/RedundantFileExtensionInRequire:
-  Enabled: true
-
-Style/SingleArgumentDig:
-  Enabled: true
-
-Style/StringConcatenation:
-  Enabled: true
-
-Style/RedundantArgument:
   Enabled: false
 
 Style/StringLiterals:
   EnforcedStyle: double_quotes
 
-Style/SafeNavigation:
-  Enabled: false
-
 Style/FetchEnvVar:
-  Enabled: false
-
-Style/SlicingWithRange:
-  Enabled: false
-
-Style/ArgumentsForwarding:
   Enabled: false
 
 Metrics/ClassLength:
@@ -194,7 +74,7 @@ Layout/LineLength:
 Metrics/AbcSize:
   Enabled: false
 
-# TO BE WORKED ON§
+# TO BE WORKED ON
 Metrics/CyclomaticComplexity:
   Enabled: false
 
@@ -202,43 +82,6 @@ Metrics/PerceivedComplexity:
   Enabled: false
 
 Metrics/BlockNesting:
-  Enabled: false
-
-Style/MultipleComparison:
-  Enabled: false
-
-Layout/EmptyLinesAroundAttributeAccessor:
-  Enabled: true
-
-Lint/DuplicateRequire:
-  Enabled: true
-
-Lint/EmptyFile:
-  Enabled: true
-
-Lint/TrailingCommaInAttributeDeclaration:
-  Enabled: true
-
-Lint/UselessMethodDefinition:
-  Enabled: true
-
-Style/CombinableLoops:
-  Enabled: true
-
-Style/KeywordParametersOrder:
-  Enabled: true
-
-Style/RedundantSelfAssignment:
-  Enabled: true
-
-Style/SoleNestedConditional:
-  Enabled: true
-
-# this breaks some tests, to_h returns a frozen hash apparently?
-Style/HashConversion:
-  Enabled: false
-
-Style/SuperArguments:
   Enabled: false
 
 Style/OneClassPerFile:

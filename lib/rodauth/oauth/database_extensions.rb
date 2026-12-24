@@ -35,7 +35,7 @@ module Rodauth
 
         if dataset.respond_to?(:supports_insert_conflict?) && dataset.supports_insert_conflict?
           def __insert_or_update_and_return__(dataset, pkey, unique_columns, params, conds = nil, to_update_extra = nil)
-            to_update = Hash[(params.keys - unique_columns).map { |attribute| [attribute, Sequel[:excluded][attribute]] }]
+            to_update = (params.keys - unique_columns).to_h { |attribute| [attribute, Sequel[:excluded][attribute]] }
 
             to_update.merge!(to_update_extra) if to_update_extra
 
@@ -57,7 +57,7 @@ module Rodauth
           end
         else
           def __insert_or_update_and_return__(dataset, pkey, unique_columns, params, conds = nil, to_update_extra = nil)
-            find_params, update_params = params.partition { |key, _| unique_columns.include?(key) }.map { |h| Hash[h] }
+            find_params, update_params = params.partition { |key, _| unique_columns.include?(key) }.map(&:to_h)
 
             dataset_where = dataset.where(find_params)
             record = if conds

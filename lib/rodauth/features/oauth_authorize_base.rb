@@ -123,7 +123,7 @@ module Rodauth
     end
 
     def validate_redirect_uri_param
-      redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split(" ")
+      redirect_uris = oauth_application[oauth_applications_redirect_uri_column].split
 
       if (redirect_uri = param_or_nil("redirect_uri"))
         normalized_redirect_uri = normalize_redirect_uri_for_comparison(redirect_uri)
@@ -229,7 +229,7 @@ module Rodauth
       create_params[oauth_grants_code_column] = oauth_unique_id_generator
 
       if oauth_reuse_access_token
-        unique_conds = Hash[oauth_grants_unique_columns.map { |column| [column, create_params[column]] }]
+        unique_conds = oauth_grants_unique_columns.to_h { |column| [column, create_params[column]] }
         valid_grant = valid_oauth_grant_ds(unique_conds).select(oauth_grants_id_column).first
         if valid_grant
           create_params[oauth_grants_id_column] = valid_grant[oauth_grants_id_column]
