@@ -15,7 +15,7 @@ gem "capybara"
 
 gem "rack"
 gem "rackup"
-gem "roda"
+gem "roda", ">= 3.111.0" # includes the :content_security_policy_nonce plugin
 gem "tilt"
 gem "tzinfo-data"
 
