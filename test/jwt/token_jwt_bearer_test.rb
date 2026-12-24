@@ -6,29 +6,31 @@ class RodauthOauthJWTTokenJwtBearerTest < JWTIntegration
   include Rack::Test::Methods
 
   def test_oauth_jwt_bearer_as_authorization_grant_invalid_scope
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application
 
     post("/token",
          grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
          scope: "bla",
-         assertion: jwt_assertion(account[:email], "HS256", "SECRET"))
+         assertion: jwt_assertion(account[:email], "HS256", secret_code))
 
     verify_response(400)
     assert json_body["error"] == "invalid_scope"
   end
 
   def test_oauth_jwt_bearer_as_authorization_grant
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application
 
     post("/token",
          grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-         assertion: jwt_assertion(account[:email], "HS256", "SECRET"))
+         assertion: jwt_assertion(account[:email], "HS256", secret_code))
 
     verify_response
 
@@ -43,15 +45,16 @@ class RodauthOauthJWTTokenJwtBearerTest < JWTIntegration
   end
 
   def test_oauth_jwt_bearer_as_authorization_grant_with_scope
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application
 
     post("/token",
          grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
          scope: "user.read",
-         assertion: jwt_assertion(account[:email], "HS256", "SECRET"))
+         assertion: jwt_assertion(account[:email], "HS256", secret))
 
     verify_response
 
@@ -68,12 +71,13 @@ class RodauthOauthJWTTokenJwtBearerTest < JWTIntegration
   def test_oauth_jwt_bearer_as_client_secret_jwt_not_supported_by_application
     setup_application(:oauth_authorization_code_grant)
 
-    oauth_application = set_oauth_application(client_id: "ID2", client_secret: "SECRET", token_endpoint_auth_method: "client_secret_basic")
+    oauth_application = set_oauth_application(client_id: "ID2", client_secret: secret_code,
+                                              token_endpoint_auth_method: "client_secret_basic")
     grant = set_oauth_grant(type: "authorization_code", oauth_application_id: oauth_application[:id])
 
     post("/token",
          client_assertion_type: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
-         client_assertion: jwt_assertion(oauth_application[:client_id], "HS256", "SECRET"),
+         client_assertion: jwt_assertion(oauth_application[:client_id], "HS256", secret_code),
          grant_type: "authorization_code",
          code: grant[:code],
          redirect_uri: grant[:redirect_uri])
@@ -84,12 +88,12 @@ class RodauthOauthJWTTokenJwtBearerTest < JWTIntegration
   def test_oauth_jwt_bearer_as_client_secret_jwt_not_from_application
     setup_application(:oauth_authorization_code_grant)
 
-    oauth_application(client_secret: "SECRET", token_endpoint_auth_method: "client_secret_jwt")
+    oauth_application(client_secret: secret_code, token_endpoint_auth_method: "client_secret_jwt")
     grant = set_oauth_grant(type: "authorization_code")
 
     post("/token",
          client_assertion_type: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
-         client_assertion: jwt_assertion(oauth_application[:client_id], "HS256", "SECRET"),
+         client_assertion: jwt_assertion(oauth_application[:client_id], "HS256", secret_code),
          grant_type: "authorization_code",
          client_id: "SMTHELSE",
          code: grant[:code],
@@ -105,7 +109,7 @@ class RodauthOauthJWTTokenJwtBearerTest < JWTIntegration
     end
     setup_application(:oauth_authorization_code_grant)
 
-    oauth_application = set_oauth_application(client_id: "ID2", client_secret: "SECRET", token_endpoint_auth_method: "client_secret_jwt")
+    oauth_application = set_oauth_application(client_id: "ID2", client_secret: secret_code, token_endpoint_auth_method: "client_secret_jwt")
     grant = set_oauth_grant(type: "authorization_code", oauth_application_id: oauth_application[:id])
 
     post("/token",
@@ -124,12 +128,12 @@ class RodauthOauthJWTTokenJwtBearerTest < JWTIntegration
     end
     setup_application(:oauth_authorization_code_grant)
 
-    oauth_application = oauth_application(client_id: "ID2", client_secret: "SECRET", token_endpoint_auth_method: "client_secret_jwt")
+    oauth_application = oauth_application(client_id: "ID2", client_secret: secret_code, token_endpoint_auth_method: "client_secret_jwt")
     grant = set_oauth_grant(type: "authorization_code", oauth_application_id: oauth_application[:id])
 
     post("/token",
          client_assertion_type: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
-         client_assertion: jwt_assertion(oauth_application[:client_id], "HS256", "SECRET"),
+         client_assertion: jwt_assertion(oauth_application[:client_id], "HS256", secret_code),
          grant_type: "authorization_code",
          code: grant[:code],
          redirect_uri: grant[:redirect_uri])
@@ -173,7 +177,7 @@ class RodauthOauthJWTTokenJwtBearerTest < JWTIntegration
 
     jws_key = OpenSSL::PKey::RSA.generate(2048)
     jws_public_key = jws_key.public_key
-    oauth_application(client_secret: "SECRET",
+    oauth_application(client_secret: secret_code,
                       jwks: JSON.dump([JWT::JWK.new(jws_public_key).export.merge(use: "sig", alg: "RS256")]),
                       token_endpoint_auth_method: "private_key_jwt")
     grant = set_oauth_grant(type: "authorization_code")

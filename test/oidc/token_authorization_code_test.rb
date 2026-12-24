@@ -31,8 +31,9 @@ class RodauthOAuthOidcTokenAuthorizationCodeTest < OIDCIntegration
   end
 
   def test_oidc_authorization_code_hmac_sha256_subject_pairwise
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
       oauth_jwt_subject_type "pairwise"
     end
     setup_application
@@ -49,7 +50,7 @@ class RodauthOAuthOidcTokenAuthorizationCodeTest < OIDCIntegration
     oauth_grant = verify_oauth_grant
 
     assert last_response.status == 200
-    payload = verify_access_token_response(json_body, oauth_grant, "SECRET", "HS256")
+    payload = verify_access_token_response(json_body, oauth_grant, secret_code, "HS256")
     # by default the subject type is public
     assert payload["sub"] != account[:id]
 

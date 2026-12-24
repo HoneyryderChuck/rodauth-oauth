@@ -53,7 +53,7 @@ class RodauthOauthApplicationsTest < RodaIntegration
     fill_in "description", with: "An app starting with Foo"
     fill_in "homepage-url", with: "https://foobar.com"
     fill_in "redirect-uri", with: "https://foobar.com/callback"
-    fill_in "client-secret", with: "SECRET"
+    fill_in "client-secret", with: secret_code
     check "user.read"
     check "user.write"
     click_button "Register"
@@ -87,7 +87,7 @@ class RodauthOauthApplicationsTest < RodaIntegration
     fill_in "description", with: "An app starting with Foo"
     fill_in "homepage-url", with: "https://foobar.com"
     fill_in "redirect-uri", with: "https://foobar.com/callback"
-    fill_in "client-secret", with: "SECRET"
+    fill_in "client-secret", with: secret_code
     check "user.read"
     check "user.write"
     check "none"
@@ -124,7 +124,7 @@ class RodauthOauthApplicationsTest < RodaIntegration
     fill_in "description", with: "An app starting with Foo"
     fill_in "homepage-url", with: "https://foobar.com"
     fill_in "redirect-uri", with: "https://foobar.com/callback"
-    fill_in "client-secret", with: "SECRET"
+    fill_in "client-secret", with: secret_code
     check "user.read"
     check "user.write"
     click_button "Register"
@@ -158,7 +158,7 @@ class RodauthOauthApplicationsTest < RodaIntegration
     fill_in "homepage-url", with: "https://foobar.com"
     fill_in "redirect-uri1", with: "https://foobar.com/callback"
     fill_in "redirect-uri2", with: "https://foobar.com/callback2"
-    fill_in "client-secret", with: "SECRET"
+    fill_in "client-secret", with: secret_code
     check "user.read"
     check "user.write"
     click_button "Register"

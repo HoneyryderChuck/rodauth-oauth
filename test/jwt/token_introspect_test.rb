@@ -6,8 +6,9 @@ class RodauthOauthJwtTokenIntrospectTest < JWTIntegration
   include Rack::Test::Methods
 
   def test_oauth_introspect_access_token
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application(:oauth_token_introspection)
     login
@@ -51,8 +52,9 @@ class RodauthOauthJwtTokenIntrospectTest < JWTIntegration
   end
 
   def test_oauth_introspect_access_token_client_credentials
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application(:oauth_client_credentials_grant, :oauth_token_introspection)
     login
@@ -94,8 +96,9 @@ class RodauthOauthJwtTokenIntrospectTest < JWTIntegration
   end
 
   def test_oauth_introspect_access_with_token_client_credentials_auth
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application(:oauth_client_credentials_grant, :oauth_token_introspection)
 

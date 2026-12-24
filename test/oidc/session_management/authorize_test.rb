@@ -40,10 +40,10 @@ class RodauthOauthOIDCSessionManagementAuthorizeTest < OIDCIntegration
       oauth_application[:client_id],
       "https://example.com",
       default_user_agent_state,
-      "SECRET"
+      secret_code
     ].join(" ")
 
-    session_state = [Digest::SHA256.hexdigest(session_id), "SECRET"].join(".")
+    session_state = [Digest::SHA256.hexdigest(session_id), secret_code].join(".")
     assert "#{oauth_application[:redirect_uri]}?code=#{oauth_grant[:code]}&session_state=#{session_state}" == page.current_url,
            "was redirected instead to #{page.current_url}"
   end
@@ -55,11 +55,12 @@ class RodauthOauthOIDCSessionManagementAuthorizeTest < OIDCIntegration
   end
 
   def setup_application(*, **)
+    secret = secret_code
     rodauth do
       oauth_jwt_keys("RS256" => OpenSSL::PKey::RSA.generate(2048))
       oauth_applications_jwks_column :jwks
       oauth_response_mode "query"
-      oauth_oidc_session_management_salt "SECRET"
+      oauth_oidc_session_management_salt secret
     end
     super
   end

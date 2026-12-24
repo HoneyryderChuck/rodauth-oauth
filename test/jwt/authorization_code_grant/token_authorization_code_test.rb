@@ -6,8 +6,9 @@ class RodauthOauthJWTTokenAuthorizationCodeTest < JWTIntegration
   include Rack::Test::Methods
 
   def test_oauth_jwt_not_jwt_access_token
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
       oauth_jwt_access_tokens false
     end
     setup_application
@@ -28,8 +29,9 @@ class RodauthOauthJWTTokenAuthorizationCodeTest < JWTIntegration
   end
 
   def test_oauth_jwt_authorization_code_hmac_sha256
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     setup_application
 
@@ -44,7 +46,7 @@ class RodauthOauthJWTTokenAuthorizationCodeTest < JWTIntegration
 
     oauth_grant = verify_oauth_grant
 
-    payload = verify_access_token_response(json_body, oauth_grant, "SECRET", "HS256")
+    payload = verify_access_token_response(json_body, oauth_grant, secret_code, "HS256")
 
     # by default the subject type is public
     assert payload["sub"] == account[:id].to_s
@@ -58,8 +60,9 @@ class RodauthOauthJWTTokenAuthorizationCodeTest < JWTIntegration
   end
 
   def test_token_authorization_code_hmac_sha256_hash_columns
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
       oauth_grants_token_hash_column :token_hash
       oauth_grants_refresh_token_hash_column :refresh_token_hash
     end
@@ -155,9 +158,10 @@ class RodauthOauthJWTTokenAuthorizationCodeTest < JWTIntegration
 
   def test_oauth_jwt_authorization_code_jwe
     jwe_key = OpenSSL::PKey::RSA.new(2048)
+    secret = secret_code
 
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
       oauth_jwt_jwe_keys(%w[RSA-OAEP A128CBC-HS256] => jwe_key)
       oauth_jwt_jwe_public_keys(%w[RSA-OAEP A128CBC-HS256] => jwe_key.public_key)
     end
@@ -178,7 +182,7 @@ class RodauthOauthJWTTokenAuthorizationCodeTest < JWTIntegration
 
     token = JWE.decrypt(encrypted_token, jwe_key)
 
-    verify_access_token_response(json_body.merge("access_token" => token), oauth_grant, "SECRET", "HS256")
+    verify_access_token_response(json_body.merge("access_token" => token), oauth_grant, secret, "HS256")
 
     # use token
     header "Authorization", "Bearer #{json_body['access_token']}"

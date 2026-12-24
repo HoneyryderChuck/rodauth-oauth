@@ -84,7 +84,7 @@ class RodauthOAuthJWTRefreshTokenTest < JWTIntegration
 
     token = json_body["access_token"]
 
-    verify_access_token_response(json_body.merge("access_token" => token), oauth_grant, "SECRET", "HS256")
+    verify_access_token_response(json_body.merge("access_token" => token), oauth_grant, secret_code, "HS256")
   end
 
   def test_token_refresh_token_hash_columns_successful
@@ -113,7 +113,7 @@ class RodauthOAuthJWTRefreshTokenTest < JWTIntegration
     assert json_body["refresh_token"] == "REFRESH_TOKEN"
     assert prev_grant[:refresh_token_hash] == oauth_grant[:refresh_token_hash]
 
-    verify_access_token_response(json_body, oauth_grant, "SECRET", "HS256")
+    verify_access_token_response(json_body, oauth_grant, secret_code, "HS256")
   end
 
   def test_token_refresh_token_protection_policy_none_successful
@@ -136,7 +136,7 @@ class RodauthOAuthJWTRefreshTokenTest < JWTIntegration
     assert json_body["refresh_token"] == oauth_grant_with_token[:refresh_token]
     token = json_body["access_token"]
 
-    verify_access_token_response(json_body.merge("access_token" => token), oauth_grant_with_token, "SECRET", "HS256")
+    verify_access_token_response(json_body.merge("access_token" => token), oauth_grant_with_token, secret_code, "HS256")
   end
 
   def test_token_refresh_token_protection_policy_rotation
@@ -159,7 +159,7 @@ class RodauthOAuthJWTRefreshTokenTest < JWTIntegration
     # previous token gets revoked
     assert db[:oauth_grants].one?
 
-    verify_access_token_response(json_body, oauth_grant_with_token, "SECRET", "HS256")
+    verify_access_token_response(json_body, oauth_grant_with_token, secret_code, "HS256")
 
     # invalidates all tokens generated from that token
     @json_body = nil
@@ -178,8 +178,9 @@ class RodauthOAuthJWTRefreshTokenTest < JWTIntegration
   private
 
   def setup_application(*, **)
+    secret = secret_code
     rodauth do
-      oauth_jwt_keys("HS256" => "SECRET")
+      oauth_jwt_keys("HS256" => secret)
     end
     super
     header "Accept", "application/json"

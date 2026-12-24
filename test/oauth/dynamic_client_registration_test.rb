@@ -177,7 +177,7 @@ class RodauthOauthDynamicClientRegistrationTest < RodaIntegration
         :token_endpoint_auth_method => "none",
         :grant_types => %w[implicit],
         "response_types" => %w[token],
-        client_secret: "SECRET"
+        client_secret: secret_code
       ).compact
     )
 
