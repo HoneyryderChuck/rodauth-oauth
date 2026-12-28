@@ -239,8 +239,8 @@ coverage:
     - truffleruby
     - ruby33
     - ruby34
-    - ruby40
-  image: "ruby:4.0"
+    - ruby41
+  image: "ruby:4.1"
   script:
     # this is a workaround, because simplecov doesn't support relative paths.
     #
@@ -261,7 +261,7 @@ pages:
   stage: deploy
   needs:
     - coverage
-  image: "ruby:4.0"
+  image: "ruby:4.1"
   variables:
     BUNDLE_WITHOUT: test:coverage:assorted
   before_script:
